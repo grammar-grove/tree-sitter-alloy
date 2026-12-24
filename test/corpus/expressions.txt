@@ -1,0 +1,122 @@
+==================
+Operator precedence
+==================
+
+a = -b + c * d ^ e ^ 2
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (binary_expression
+        (expression
+          (unary_expression
+            (expression
+              (identifier))))
+        (expression
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (number))))))))))))
+
+==================
+Logical, comparison and parentheses
+==================
+
+keep = !down && (count % 2) == 1 || force
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (binary_expression
+        (expression
+          (binary_expression
+            (expression
+              (unary_expression
+                (expression
+                  (identifier))))
+            (expression
+              (binary_expression
+                (expression
+                  (parenthesized_expression
+                    (expression
+                      (binary_expression
+                        (expression
+                          (identifier))
+                        (expression
+                          (number))))))
+                (expression
+                  (number))))))
+        (expression
+          (identifier))))))
+
+==================
+Index and field access
+==================
+
+first = split(line, ",")[0].name
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (field_expression
+        (expression
+          (subscript_expression
+            (expression
+              (function
+                (identifier)
+                (expression
+                  (identifier))
+                (expression
+                  (string
+                    (string_content)))))
+            (expression
+              (number))))
+        (identifier)))))
+
+==================
+Backtick strings
+==================
+
+pattern = `^\d+ "quoted"
+second line`
+empty = ``
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (string
+        (string_content))))
+  (attribute
+    (identifier)
+    (expression
+      (string))))
+
+==================
+List without commas
+:error
+==================
+
+a = [1 2]
+
+---
