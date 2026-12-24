@@ -10,93 +10,47 @@
 module.exports = grammar({
   name: "alloy",
 
-  extras: $ => [/\s/, $.comment],
+  extras: ($) => [/\s/, $.comment],
 
   rules: {
-    source_file: $ => repeat(
-      choice($.attribute, $.block)
-    ),
+    source_file: ($) => repeat(choice($.attribute, $.block)),
 
-    comment: $ => token(
-      choice(
-        seq("//", /.*/),
-        seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")
-      )
-    ),
+    comment: ($) => token(choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))),
 
-    attribute: $ => seq(
-      field("name", choice($.identifier, $.string)),
-      "=",
-      field("value", $.expression)
-    ),
+    attribute: ($) => seq(field("name", choice($.identifier, $.string)), "=", field("value", $.expression)),
 
-    block: $ => seq(
-      field("name", $.identifier),
-      field("label", optional($.string)),
-      "{",
-      repeat(
-        choice($.attribute, $.block)
+    block: ($) =>
+      seq(
+        field("name", $.identifier),
+        field("label", optional($.string)),
+        "{",
+        repeat(choice($.attribute, $.block)),
+        "}",
       ),
-      "}"
-    ),
 
-    expression: $ => choice(
-      $.identifier,
-      $.string,
-      $.boolean,
-      $.number,
-      $.null,
-      $.array,
-      $.object,
-      $.function,
-    ),
- 
-    identifier: $ => seq(
-      $._identifier,
-      repeat(seq(".", $._identifier))
-    ),
+    expression: ($) => choice($.identifier, $.string, $.boolean, $.number, $.null, $.array, $.object, $.function),
 
-    _identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+    identifier: ($) => seq($._identifier, repeat(seq(".", $._identifier))),
 
-    string: $ => token(seq(
-      '"',
-      repeat(choice(
-        /[^"\\]+/,
-        seq('\\', /./),
-      )),
-      '"',
-    )),
+    _identifier: ($) => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
-    boolean: $ => choice('true', 'false'),
+    string: ($) => seq('"', optional($.string_content), token.immediate('"')),
 
-    number: $ => choice(/\d+/, /\d+\.\d*/),
+    // The text between the quotes, such as a block label. The precedence keeps
+    // `"// x"` from lexing as a comment.
+    string_content: (_) => token.immediate(prec(1, /([^"\\]|\\.)+/)),
 
-    null: $ => "null",
+    boolean: ($) => choice("true", "false"),
 
-    array: $ => seq(
-      "[",
-      repeat(
-        seq($.expression, optional(","))
-      ),
-      "]"
-    ),
+    number: ($) => choice(/\d+/, /\d+\.\d*/),
 
-    object: $ => seq(
-      "{",
-      repeat(
-        seq($.attribute, optional(","))
-      ),
-      "}"
-    ),
+    null: ($) => "null",
 
-    function: $ => seq(
-      field("name", $.identifier),
-      "(",
-      field("arguments", repeat(
-        seq($.expression, optional(","))
-      )),
-      ")"
-    ),
-    
-  }
+    array: ($) => seq("[", repeat(seq($.expression, optional(","))), "]"),
+
+    object: ($) => seq("{", repeat(seq($.attribute, optional(","))), "}"),
+
+    function: ($) =>
+      seq(field("name", $.identifier), "(", field("arguments", repeat(seq($.expression, optional(",")))), ")"),
+  },
 });

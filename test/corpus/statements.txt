@@ -12,7 +12,8 @@ isProd = true
   (attribute
     name: (identifier)
     value: (expression
-      (string)))
+      (string
+        (string_content))))
   (attribute
     name: (identifier)
     value: (expression
@@ -41,16 +42,19 @@ loki.source.journal "kubelet" {
 (source_file
   (block
     name: (identifier)
-    label: (string)
+    label: (string
+      (string_content))
     (block
       name: (identifier)
       (attribute
         name: (identifier)
         value: (expression
-          (string)))))
+          (string
+            (string_content))))))
   (block
     name: (identifier)
-    label: (string)
+    label: (string
+      (string_content))
     (attribute
       name: (identifier)
       value: (expression
@@ -97,10 +101,12 @@ this_is_an_unlabeled_block {
   (attribute
     name: (identifier)
     value: (expression
-      (string)))
+      (string
+        (string_content))))
   (block
     name: (identifier)
-    label: (string)
+    label: (string
+      (string_content))
     (attribute
       name: (identifier)
       value: (expression
@@ -128,7 +134,8 @@ this_is_an_unlabeled_block {
           (expression
             (number))
           (expression
-            (string))
+            (string
+              (string_content)))
           (expression
             (boolean)))))
     (block
@@ -136,7 +143,8 @@ this_is_an_unlabeled_block {
       (attribute
         name: (identifier)
         value: (expression
-          (string))))
+          (string
+            (string_content)))))
     (attribute
       name: (identifier)
       value: (expression
@@ -144,11 +152,14 @@ this_is_an_unlabeled_block {
           (attribute
             name: (identifier)
             value: (expression
-              (string)))
+              (string
+                (string_content))))
           (attribute
-            name: (string)
+            name: (string
+              (string_content))
             value: (expression
-              (string))))))
+              (string
+                (string_content)))))))
     (attribute
       name: (identifier)
       value: (expression
@@ -158,9 +169,11 @@ this_is_an_unlabeled_block {
             (function
               name: (identifier)
               arguments: (expression
-                (string))))
+                (string
+                  (string_content)))))
           arguments: (expression
-            (string)))))
+            (string
+              (string_content))))))
     (attribute
       name: (identifier)
       value: (expression
@@ -188,24 +201,72 @@ otelcol.processor.transform "drop_unneeded_resource_attributes" {
 (source_file
   (block
     name: (identifier)
-    label: (string)
+    label: (string
+      (string_content))
     (attribute
       name: (identifier)
       value: (expression
-        (string)))
+        (string
+          (string_content))))
     (block
       name: (identifier)
       (attribute
         name: (identifier)
         value: (expression
-          (string)))
+          (string
+            (string_content))))
       (attribute
         name: (identifier)
         value: (expression
           (array
             (expression
-              (string))
+              (string
+                (string_content)))
             (expression
-              (string))
+              (string
+                (string_content)))
             (expression
-              (string))))))))
+              (string
+                (string_content)))))))))
+
+==================
+Block Label Text
+==================
+
+prometheus.scrape "app_metrics" {}
+declare "" {}
+a "// not a comment" {
+  b = "/* not a comment */"
+  c = "  "
+  d = "say \"hi\""
+}
+
+---
+
+(source_file
+  (block
+    name: (identifier)
+    label: (string
+      (string_content)))
+  (block
+    name: (identifier)
+    label: (string))
+  (block
+    name: (identifier)
+    label: (string
+      (string_content))
+    (attribute
+      name: (identifier)
+      value: (expression
+        (string
+          (string_content))))
+    (attribute
+      name: (identifier)
+      value: (expression
+        (string
+          (string_content))))
+    (attribute
+      name: (identifier)
+      value: (expression
+        (string
+          (string_content))))))

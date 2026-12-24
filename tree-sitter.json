@@ -6,34 +6,24 @@
       "camelcase": "Alloy",
       "title": "Alloy",
       "scope": "source.alloy",
-      "file-types": [
-        "alloy"
-      ],
+      "path": ".",
+      "file-types": ["alloy"],
       "highlights": "queries/highlights.scm",
-      "injection-regex": "^alloy$",
-      "class-name": "TreeSitterAlloy"
+      "tags": "queries/tags.scm",
+      "injection-regex": "^alloy$"
     }
   ],
   "metadata": {
-    "version": "0.1.1",
+    "version": "0.2.0",
     "license": "MIT",
-    "description": "grafana alloy grammer for tree-sitter",
+    "description": "Grafana Alloy grammar for tree-sitter",
     "authors": [
       {
         "name": "Matt Conway"
       }
     ],
     "links": {
-      "repository": "https://github.com/mattsre/tree-sitter-alloy"
+      "repository": "https://github.com/grammar-grove/tree-sitter-alloy"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }
