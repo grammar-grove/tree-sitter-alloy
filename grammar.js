@@ -25,20 +25,19 @@ module.exports = grammar({
   extras: ($) => [/\s/, $.comment],
 
   rules: {
-    source_file: ($) => repeat(choice($.attribute, $.block)),
+    source_file: ($) => repeat($._statement),
+
+    _statement: ($) => choice($.attribute, $.block),
 
     comment: ($) => token(choice(seq("//", /.*/), seq("/*", /([^*]|\*+[^*/])*\*+/, "/"))),
 
-    attribute: ($) => seq(field("name", choice($.identifier, $.string)), "=", field("value", $.expression)),
+    // A statement is named by a single identifier; only an object key may be a string.
+    attribute: ($) => seq(field("name", alias($._identifier, $.identifier)), "=", field("value", $.expression)),
 
-    block: ($) =>
-      seq(
-        field("name", $.identifier),
-        field("label", optional($.string)),
-        "{",
-        repeat(choice($.attribute, $.block)),
-        "}",
-      ),
+    _object_field: ($) =>
+      seq(field("name", choice(alias($._identifier, $.identifier), $.string)), "=", field("value", $.expression)),
+
+    block: ($) => seq(field("name", $.identifier), field("label", optional($.string)), "{", repeat($._statement), "}"),
 
     expression: ($) =>
       choice(
@@ -93,7 +92,7 @@ module.exports = grammar({
 
     identifier: ($) => prec.right(seq($._identifier, repeat(seq(".", $._identifier)))),
 
-    _identifier: ($) => /[a-zA-Z_][a-zA-Z0-9_]*/,
+    _identifier: ($) => /[\p{L}_][\p{L}\p{Nd}_]*/,
 
     // Backtick strings are raw: no escapes, and they may span lines.
     string: ($) =>
@@ -104,21 +103,33 @@ module.exports = grammar({
 
     // The text between the quotes, such as a block label. The precedence keeps
     // `"// x"` from lexing as a comment.
-    string_content: (_) => token.immediate(prec(1, /([^"\\]|\\.)+/)),
+    string_content: (_) => token.immediate(prec(1, /([^"\\\n]|\\.)+/)),
 
     _raw_string_content: (_) => token.immediate(prec(1, /[^`]+/)),
 
     boolean: ($) => choice("true", "false"),
 
-    number: ($) => choice(/\d+/, /\d+\.\d*/),
+    number: ($) => choice(/\d+([eE][+-]?\d+)?/, /\d+\.\d*([eE][+-]?\d+)?/, /\.\d+([eE][+-]?\d+)?/),
 
     null: ($) => "null",
 
     array: ($) => seq("[", commaSep($.expression), "]"),
 
-    object: ($) => seq("{", commaSep($.attribute), "}"),
+    object: ($) => seq("{", commaSep(alias($._object_field, $.attribute)), "}"),
 
-    function: ($) => seq(field("name", $.identifier), "(", field("arguments", commaSep($.expression)), ")"),
+    // The callee is usually a name, but any call, access or parenthesized expression can be called.
+    function: ($) =>
+      prec(
+        PREC.access,
+        seq(
+          field("name", choice($.identifier, alias($._callee, $.expression))),
+          "(",
+          field("arguments", commaSep($.expression)),
+          ")",
+        ),
+      ),
+
+    _callee: ($) => choice($.function, $.parenthesized_expression, $.subscript_expression, $.field_expression),
   },
 });
 

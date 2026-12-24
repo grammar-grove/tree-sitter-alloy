@@ -1,0 +1,101 @@
+========================================
+Calls on parenthesized and subscripted values
+========================================
+
+a = (f)(1).out
+b = fs[0](2)
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (field_expression
+        (expression
+          (function
+            (expression
+              (parenthesized_expression
+                (expression
+                  (identifier))))
+            (expression
+              (number))))
+        (identifier))))
+  (attribute
+    (identifier)
+    (expression
+      (function
+        (expression
+          (subscript_expression
+            (expression
+              (identifier))
+            (expression
+              (number))))
+        (expression
+          (number))))))
+
+========================================
+Number exponents and a leading dot
+========================================
+
+a = 1e9
+b = 2.5E-3
+c = .5
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (number)))
+  (attribute
+    (identifier)
+    (expression
+      (number)))
+  (attribute
+    (identifier)
+    (expression
+      (number))))
+
+========================================
+Unicode identifiers
+========================================
+
+größe = 1
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (number))))
+
+========================================
+Errors: dotted attribute name
+:error
+========================================
+
+retry.count = 3
+
+---
+
+========================================
+Errors: string attribute name
+:error
+========================================
+
+"count" = 3
+
+---
+
+========================================
+Errors: newline in a quoted string
+:error
+========================================
+
+a = "one
+two"
+
+---
