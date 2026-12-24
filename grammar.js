@@ -15,7 +15,7 @@ module.exports = grammar({
   rules: {
     source_file: ($) => repeat(choice($.attribute, $.block)),
 
-    comment: ($) => token(choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))),
+    comment: ($) => token(choice(seq("//", /.*/), seq("/*", /([^*]|\*+[^*/])*\*+/, "/"))),
 
     attribute: ($) => seq(field("name", choice($.identifier, $.string)), "=", field("value", $.expression)),
 

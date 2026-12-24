@@ -1,0 +1,30 @@
+====================
+Block comments with runs of asterisks
+====================
+
+/**/
+/***/
+/* a **/
+a = 1 /* b * / **/
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (attribute
+    (identifier)
+    (expression
+      (number)))
+  (comment))
+
+====================
+Unterminated block comment ending in asterisks
+:error
+====================
+
+a = 1
+/* a **
+
+---
