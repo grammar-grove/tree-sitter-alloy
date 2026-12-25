@@ -5,6 +5,7 @@
 (boolean) @boolean
 (comment) @comment
 (string) @string
+(escape_sequence) @string.escape
 (number) @constant.number
 (null) @constant.builtin
 

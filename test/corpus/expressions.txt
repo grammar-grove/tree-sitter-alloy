@@ -120,3 +120,54 @@ List without commas
 a = [1 2]
 
 ---
+
+
+
+========================================
+Access and call on literal values
+========================================
+
+a = "abc".len
+b = [f](1)
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (field_expression
+        (expression
+          (string
+            (string_content)))
+        (identifier))))
+  (attribute
+    (identifier)
+    (expression
+      (function
+        (expression
+          (array
+            (expression
+              (identifier))))
+        (expression
+          (number))))))
+
+========================================
+Escape sequences
+========================================
+
+a = "// \n  // \x41\101\u00e9\U0001F600\q"
+
+---
+
+(source_file
+  (attribute
+    (identifier)
+    (expression
+      (string
+        (string_content
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence))))))

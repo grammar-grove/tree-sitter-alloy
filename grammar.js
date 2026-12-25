@@ -88,7 +88,15 @@ module.exports = grammar({
       seq(field("object", alias($._access_object, $.expression)), ".", field("field", $.identifier)),
 
     _access_object: ($) =>
-      choice($.function, $.parenthesized_expression, $.subscript_expression, $.field_expression, $.array, $.object),
+      choice(
+        $.function,
+        $.parenthesized_expression,
+        $.subscript_expression,
+        $.field_expression,
+        $.array,
+        $.object,
+        $.string,
+      ),
 
     identifier: ($) => prec.right(seq($._identifier, repeat(seq(".", $._identifier)))),
 
@@ -103,7 +111,12 @@ module.exports = grammar({
 
     // The text between the quotes, such as a block label. The precedence keeps
     // `"// x"` from lexing as a comment.
-    string_content: (_) => token.immediate(prec(1, /([^"\\\n]|\\.)+/)),
+    string_content: ($) =>
+      repeat1(choice(token.immediate(prec(1, /[^"\\\n]+/)), $.escape_sequence, token.immediate(/\\./))),
+
+    // The escapes of the Alloy scanner. Any other escaped character is left as plain content.
+    escape_sequence: (_) =>
+      token.immediate(prec(1, /\\([abfnrtv\\"]|[0-7]{3}|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})/)),
 
     _raw_string_content: (_) => token.immediate(prec(1, /[^`]+/)),
 
@@ -129,7 +142,16 @@ module.exports = grammar({
         ),
       ),
 
-    _callee: ($) => choice($.function, $.parenthesized_expression, $.subscript_expression, $.field_expression),
+    _callee: ($) =>
+      choice(
+        $.function,
+        $.parenthesized_expression,
+        $.subscript_expression,
+        $.field_expression,
+        $.array,
+        $.object,
+        $.string,
+      ),
   },
 });
 

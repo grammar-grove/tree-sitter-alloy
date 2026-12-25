@@ -12,10 +12,9 @@ merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) rec
 
 ## Known limitations
 
-- Alloy ends a statement at a newline, and the grammar treats newlines as whitespace: two attributes on one line, or an
-  operator that starts a continuation line, parse without an error. Enforcing it needs an external scanner that tracks
-  where a terminator may be inserted, which would not change the tree of any valid file.
-- Escape sequences in strings are not validated or given their own nodes.
+- Alloy ends a statement at a newline; the grammar treats newlines as whitespace. Two attributes on one line, or an
+  operator that starts a continuation line, parse without an error although Alloy rejects them. Valid files get the same
+  tree either way, and reporting the error would reject input that parses today.
 
 ## Use
 

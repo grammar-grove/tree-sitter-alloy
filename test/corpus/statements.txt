@@ -221,13 +221,19 @@ otelcol.processor.transform "drop_unneeded_resource_attributes" {
           (array
             (expression
               (string
-                (string_content)))
+                (string_content
+                  (escape_sequence)
+                  (escape_sequence))))
             (expression
               (string
-                (string_content)))
+                (string_content
+                  (escape_sequence)
+                  (escape_sequence))))
             (expression
               (string
-                (string_content)))))))))
+                (string_content
+                  (escape_sequence)
+                  (escape_sequence))))))))))
 
 ==================
 Block Label Text
@@ -269,4 +275,6 @@ a "// not a comment" {
       name: (identifier)
       value: (expression
         (string
-          (string_content))))))
+          (string_content
+            (escape_sequence)
+            (escape_sequence)))))))
